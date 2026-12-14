@@ -1,7 +1,7 @@
 ## 2.8.0+56
 
 * Upgrade android sdk version v2.8.0
-* Android: the native SDK now depends on `androidx.browser:browser:1.10.0`, which requires Android Gradle Plugin 8.9.1 or higher (and so Gradle 8.11.1 or higher). Apps on an older AGP fail at `checkDebugAarMetadata`; upgrade AGP before updating this plugin.
+* Android: the native SDK now depends on `androidx.browser:browser:1.10.0` (Chrome Custom Tabs), which requires Android Gradle Plugin 8.9.1 or higher (and so Gradle 8.11.1 or higher) and `compileSdk` 36 or higher. Apps below either fail at `checkDebugAarMetadata`; upgrade AGP and `compileSdk` before updating this plugin.
 * Upgrade iOS sdk version v2.6.0 for Swift Package Manager builds (the default on Flutter 3.44+)
 * CocoaPods builds stay on iOS sdk v2.5.3, because CocoaPods trunk is read-only and CashfreePG 2.6.0 cannot be published there. iOS sdk v2.6.0 is available through Swift Package Manager only.
 
