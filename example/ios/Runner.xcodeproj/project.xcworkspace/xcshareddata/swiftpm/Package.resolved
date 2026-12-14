@@ -5,8 +5,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/cashfree/core-ios-sdk",
       "state" : {
-        "revision" : "173208a2154ad733841346ff8b94cd63cac13905",
-        "version" : "2.5.3"
+        "revision" : "69275a281ba8fbabe59858dd7e75d43d3151c9db",
+        "version" : "2.6.0"
       }
     }
   ],

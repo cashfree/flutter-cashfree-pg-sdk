@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-This is the **Cashfree Payment Gateway Flutter plugin SDK** (`flutter_cashfree_pg_sdk`, v2.7.0+55). It wraps native Android (Java) and iOS (Swift) Cashfree SDKs via Flutter method channels, exposing payment APIs to Flutter apps.
+This is the **Cashfree Payment Gateway Flutter plugin SDK** (`flutter_cashfree_pg_sdk`, v2.8.0+56). It wraps native Android (Java) and iOS (Swift) Cashfree SDKs via Flutter method channels, exposing payment APIs to Flutter apps.
 
 ## Common Commands
 
@@ -121,8 +121,8 @@ All subscription element payments call `cfPaymentGatewayService.doSubsPayment(_:
 **iOS vs Android difference:** On iOS, `upi_id` is a URI scheme (e.g. `phonepe://`, `tez://`). On Android it is the PSP app package name (e.g. `com.phonepe.app`). The example app detects platform and sets the appropriate default/hint.
 
 ### Native SDK Versions
-- Android: `com.cashfree.pg:api:2.7.1` (compileSdk 36, minSdk 19, targets Android 16)
-- iOS: `CashfreePG 2.5.3` via CocoaPods / `cashfree/core-ios-sdk` tag `2.5.3` via SPM (iOS 13.0+ — the native frameworks are built with minos 13.0, Swift 5.0)
+- Android: `com.cashfree.pg:api:2.8.0` (compileSdk 36, minSdk 19, targets Android 16). Needs AGP 8.9.1+ / Gradle 8.11.1+ and compileSdk 36+ in the host app (a build below either fails at `checkDebugAarMetadata`), because `core:2.8.0` depends on `androidx.browser:browser:1.10.0` (2.7.1 did not). Example app is on AGP 8.11.1 / Gradle 8.14.3.
+- iOS: `CashfreePG 2.5.3` via CocoaPods / `cashfree/core-ios-sdk` tag `2.6.0` via SPM (iOS 13.0+ — the native frameworks are built with minos 13.0, Swift 5.0). CocoaPods trunk is read-only, so the podspec cannot move past 2.5.3; SPM is the only channel that gets new iOS SDK versions. SPM needs a plain `X.Y.Z` tag on `cashfree/core-ios-sdk` (cut on the merge commit of the `api-X.Y.Z` PR); the `api-`/`core-`/`ui-` tags are not valid SwiftPM versions.
 
 ### iOS Distribution — SPM + CocoaPods
 The iOS plugin ships both a podspec (`ios/`, sources in `ios/Classes`) and a `Package.swift` (`ios/flutter_cashfree_pg_sdk/`). `Sources/flutter_cashfree_pg_sdk/SwiftFlutterCashfreePgSdkPlugin.swift` is a **symlink** into `ios/Classes` — edit the file in `ios/Classes`; pub resolves the symlink to a real file on publish. Flutter 3.44+ uses SPM by default.
@@ -154,7 +154,7 @@ The iOS plugin ships both a podspec (`ios/`, sources in `ios/Classes`) and a `Pa
 When bumping the SDK version, update:
 1. `pubspec.yaml` — `version`
 2. `ios/flutter_cashfree_pg_sdk.podspec` — `s.version` and `s.dependency "CashfreePG"`
-2a. `ios/flutter_cashfree_pg_sdk/Package.swift` — `core-ios-sdk` `exact:` version (must match the podspec's CashfreePG version)
+2a. `ios/flutter_cashfree_pg_sdk/Package.swift` — `core-ios-sdk` `exact:` version (can be ahead of the podspec's CashfreePG version, since CocoaPods trunk is read-only)
 3. `android/build.gradle` — Cashfree dependency version (`com.cashfree.pg:api:X.Y.Z`)
 4. `ios/Classes/SwiftFlutterCashfreePgSdkPlugin.swift` — `versionNumber` constant
 5. `android/src/main/java/com/cashfree/flutter_cashfree_pg_sdk/FlutterCashfreePgSdkPlugin.java` — `CF_FL_SDK_VERSION` constant
