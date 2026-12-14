@@ -13,8 +13,10 @@ let package = Package(
     ],
     dependencies: [
         .package(name: "FlutterFramework", path: "../FlutterFramework"),
-        // Keep in sync with the CashfreePG version in flutter_cashfree_pg_sdk.podspec
-        .package(url: "https://github.com/cashfree/core-ios-sdk", exact: "2.5.3")
+        // Needs a plain semver tag (e.g. 2.6.0) on cashfree/core-ios-sdk; the api-/core-/ui- prefixed
+        // tags are not valid SwiftPM versions. CocoaPods trunk is read-only, so the podspec's CashfreePG
+        // dependency can lag behind this version.
+        .package(url: "https://github.com/cashfree/core-ios-sdk", exact: "2.6.0")
     ],
     targets: [
         .target(
