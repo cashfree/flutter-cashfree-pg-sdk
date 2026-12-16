@@ -1,3 +1,8 @@
+## 2.8.1+57
+
+* Upgrade android sdk version v2.8.1
+* iOS sdk version unchanged (v2.6.0 via Swift Package Manager, v2.5.3 via CocoaPods)
+
 ## 2.8.0+56
 
 * Upgrade android sdk version v2.8.0

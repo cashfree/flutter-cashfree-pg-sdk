@@ -99,7 +99,7 @@ public class FlutterCashfreePgSdkPlugin implements FlutterPlugin, MethodCallHand
 
   private Activity activity;
   private Handler uiThreadHandler = new Handler(Looper.getMainLooper());
-  private final String CF_FL_SDK_VERSION = "2.8.0";
+  private final String CF_FL_SDK_VERSION = "2.8.1";
 
   void FlutterCashfreePgSdkPlugin() {}
 
